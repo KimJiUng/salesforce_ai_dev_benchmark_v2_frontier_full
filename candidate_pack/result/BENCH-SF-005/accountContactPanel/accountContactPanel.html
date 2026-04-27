@@ -1,0 +1,106 @@
+<template>
+    <lightning-card title="Account & Contacts" icon-name="standard:account">
+
+        <!-- Account header (UI API wire) -->
+        <template lwc:if={accountLoading}>
+            <lightning-spinner alternative-text="Loading account"></lightning-spinner>
+        </template>
+
+        <template lwc:if={accountError}>
+            <div class="slds-p-around_small slds-text-color_error" role="alert">
+                Unable to load account.
+            </div>
+        </template>
+
+        <template lwc:if={accountLoaded}>
+            <div class="slds-p-around_small">
+                <p><b>Name:</b> {accountName}</p>
+                <p><b>Industry:</b> {accountIndustry}</p>
+            </div>
+        </template>
+
+        <hr/>
+
+        <!-- Contacts -->
+        <template lwc:if={contactsLoading}>
+            <lightning-spinner alternative-text="Loading contacts"></lightning-spinner>
+        </template>
+
+        <template lwc:if={contactsError}>
+            <div class="slds-p-around_small slds-text-color_error" role="alert">
+                {contactsErrorMessage}
+            </div>
+        </template>
+
+        <template lwc:if={hasContacts}>
+            <table class="slds-table slds-table_bordered slds-table_cell-buffer">
+                <thead>
+                    <tr>
+                        <th>Name</th><th>Email</th><th>Phone</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <template for:each={contacts} for:item="c">
+                        <tr key={c.Id}>
+                            <td>{c.Name}</td>
+                            <td>{c.Email}</td>
+                            <td>{c.Phone}</td>
+                        </tr>
+                    </template>
+                </tbody>
+            </table>
+        </template>
+
+        <template lwc:elseif={contactsLoaded}>
+            <div class="slds-p-around_small slds-text-color_weak">
+                No contacts found.
+            </div>
+        </template>
+
+        <!-- Actions -->
+        <div slot="actions">
+            <lightning-button
+                label="New Contact"
+                variant="brand"
+                onclick={openCreateForm}
+                disabled={creating}>
+            </lightning-button>
+        </div>
+
+        <!-- Inline create form -->
+        <template lwc:if={showCreateForm}>
+            <div class="slds-p-around_medium slds-border_top">
+                <lightning-input
+                    name="firstName" label="First Name"
+                    value={newContact.firstName}
+                    onchange={handleInput}>
+                </lightning-input>
+                <lightning-input
+                    name="lastName" label="Last Name"
+                    required
+                    value={newContact.lastName}
+                    onchange={handleInput}>
+                </lightning-input>
+                <lightning-input
+                    type="email" name="email" label="Email"
+                    value={newContact.email}
+                    onchange={handleInput}>
+                </lightning-input>
+
+                <div class="slds-p-top_small">
+                    <lightning-button
+                        label="Save"
+                        variant="brand"
+                        onclick={handleCreate}
+                        disabled={creating}>
+                    </lightning-button>
+                    <lightning-button
+                        label="Cancel"
+                        class="slds-m-left_x-small"
+                        onclick={closeCreateForm}>
+                    </lightning-button>
+                </div>
+            </div>
+        </template>
+    </lightning-card>
+</template>

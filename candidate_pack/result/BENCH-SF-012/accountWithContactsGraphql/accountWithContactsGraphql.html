@@ -1,0 +1,39 @@
+<template>
+    <lightning-card title="Account & Contacts (GraphQL)" icon-name="standard:account">
+        <template lwc:if={loading}>
+            <lightning-spinner alternative-text="Loading"></lightning-spinner>
+        </template>
+
+        <template lwc:if={error}>
+            <div class="slds-p-around_small slds-text-color_error" role="alert">{error}</div>
+        </template>
+
+        <template lwc:if={accountName}>
+            <div class="slds-p-around_small">
+                <p><b>Name:</b> {accountName}</p>
+                <p><b>Industry:</b> {accountIndustry}</p>
+            </div>
+        </template>
+
+        <template lwc:if={hasContacts}>
+            <ul class="slds-has-dividers_around-space slds-p-around_small">
+                <template for:each={contacts} for:item="c">
+                    <li key={c.Id}>{c.Name} — {c.Email}</li>
+                </template>
+            </ul>
+        </template>
+
+        <template lwc:elseif={accountName}>
+            <div class="slds-p-around_small slds-text-color_weak">No contacts.</div>
+        </template>
+
+        <div slot="actions">
+            <lightning-button label="Refresh" onclick={handleRefresh}></lightning-button>
+            <template lwc:if={hasNext}>
+                <lightning-button class="slds-m-left_x-small"
+                                  label="Load more"
+                                  onclick={handleLoadMore}></lightning-button>
+            </template>
+        </div>
+    </lightning-card>
+</template>

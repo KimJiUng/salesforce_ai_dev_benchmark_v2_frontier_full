@@ -1,0 +1,4 @@
+[
+    { "Id": "0061x000000aaaa", "Name": "Renewal A", "StageName": "Negotiation", "Amount": 25000 },
+    { "Id": "0061x000000bbbb", "Name": "New Logo B", "StageName": "Prospecting", "Amount": 50000 }
+]

@@ -1,0 +1,8 @@
+{
+    "apiName": "Account",
+    "id": "001000000000001",
+    "fields": {
+        "Name":     { "value": "Acme" },
+        "Industry": { "value": "Technology" }
+    }
+}
