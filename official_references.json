@@ -1,0 +1,20 @@
+{
+  "bulk_trigger_best_practices": "https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_triggers_bestpract.htm",
+  "governor_limits": "https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_limits_tips.htm",
+  "batch_apex": "https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_batch_interface.htm",
+  "apex_testing_best_practices": "https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_testing_best_practices.htm",
+  "sfdx_apex_tests": "https://developer.salesforce.com/docs/atlas.en-us.sfdx_dev.meta/sfdx_dev/sfdx_dev_testing.htm",
+  "secure_apex_lwc": "https://developer.salesforce.com/docs/platform/lwc/guide/apex-security.html",
+  "strip_inaccessible": "https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_classes_with_security_stripInaccessible.htm",
+  "user_mode": "https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_classes_enforce_usermode.htm",
+  "soql_injection": "https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/pages_security_tips_soql_injection.htm",
+  "wire_apex_lwc": "https://developer.salesforce.com/docs/platform/lwc/guide/apex-wire-method.html",
+  "lwc_jest": "https://developer.salesforce.com/docs/platform/lwc/guide/testing.html",
+  "lwc_wire_testing": "https://developer.salesforce.com/docs/platform/lwc/guide/unit-testing-using-wire-utility.html",
+  "graphql_wire": "https://developer.salesforce.com/docs/platform/lwc/guide/reference-graphql-intro.html",
+  "graphql_offline_limitations": "https://developer.salesforce.com/docs/platform/graphql/guide/graphql-wire-lwc-limitations.html",
+  "http_callout_mock": "https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_classes_restful_http_testing_httpcalloutmock.htm",
+  "mixed_dml_tests": "https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_dml_non_mix_sobjects_test_methods.htm",
+  "platform_event_retry": "https://developer.salesforce.com/docs/atlas.en-us.platform_events.meta/platform_events/platform_events_subscribe_apex_refire.htm",
+  "unlocked_packages": "https://developer.salesforce.com/docs/atlas.en-us.sfdx_dev.meta/sfdx_dev/sfdx_dev_unlocked_pkg_intro.htm"
+}

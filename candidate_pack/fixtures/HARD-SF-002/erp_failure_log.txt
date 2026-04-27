@@ -1,0 +1,12 @@
+Incidents:
+- ERP received duplicate order payload for Opportunity 0068X00001A twice within 9 seconds.
+- Opportunity 0068X00001B remained ERP_Sync_Status__c = Pending after a callout timeout.
+- Retry job sent old Amount after user edited Amount before retry.
+- UNABLE_TO_LOCK_ROW occurred when ERP_Sync_Status__c update overlapped CPQ amendment automation.
+- Security review flagged raw JSON string concatenation and missing Named Credential error handling.
+
+ERP contract:
+- POST /orders accepts an Idempotency-Key header.
+- Repeating the same Idempotency-Key must not create another order.
+- PUT /orders/{externalId} is available after ERP returns externalId.
+- ERP timeout can happen after ERP has already committed the order.

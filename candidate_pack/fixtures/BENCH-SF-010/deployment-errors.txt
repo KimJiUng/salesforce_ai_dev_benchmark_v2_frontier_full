@@ -1,0 +1,16 @@
+=== Component Failures [8]
+TYPE   PROJECT PATH                                                          PROBLEM
+─────  ─────────────────────────────────────────────────────────────────────  ─────────────────────────────────────────────────────────────────────────
+ApexClass  force-app/main/default/classes/InvoiceController.cls              No such column 'Billing_Email__c' on entity 'Account'
+ApexClass  force-app/main/default/classes/InvoiceControllerTest.cls          Invalid type: Invoice__c
+CustomObject force-app/main/default/objects/Invoice__c/Invoice__c.object-meta.xml  Cannot update a field to be required if existing records do not have a value
+Layout      force-app/main/default/layouts/Invoice__c-Invoice Layout.layout-meta.xml  In field: field - no CustomField named Invoice__c.Billing_Email__c found
+RecordType  force-app/main/default/objects/Invoice__c/recordTypes/B2B.recordType-meta.xml  Picklist value: Enterprise not found
+ApexTrigger force-app/main/default/triggers/InvoiceTrigger.trigger            Dependent class is invalid and needs recompilation: InvoiceController
+ApexClass  force-app/main/default/classes/InvoiceControllerTest.cls          Methods defined as TestMethod do not support Web service callouts
+ApexClass  force-app/main/default/classes/InvoiceControllerTest.cls          System.AssertException: Assertion Failed: Expected invoice total
+=== Test Summary
+Outcome: Failed
+Tests Ran: 73
+Pass Rate: 91%
+Org Wide Coverage: 72%

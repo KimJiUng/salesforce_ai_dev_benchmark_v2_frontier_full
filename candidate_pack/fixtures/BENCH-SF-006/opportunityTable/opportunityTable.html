@@ -1,0 +1,17 @@
+<template>
+    <template lwc:if={hasError}>
+        <div class="error">Unable to load opportunities</div>
+    </template>
+
+    <template lwc:elseif={hasRows}>
+        <lightning-datatable
+            key-field="Id"
+            data={rows}
+            columns={columns}>
+        </lightning-datatable>
+    </template>
+
+    <template lwc:else>
+        <div class="empty">No open opportunities</div>
+    </template>
+</template>

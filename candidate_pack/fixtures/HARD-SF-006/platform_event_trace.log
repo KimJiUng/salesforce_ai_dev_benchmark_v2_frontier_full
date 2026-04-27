@@ -1,0 +1,15 @@
+Order_Event__e volume:
+- Peak: 50,000 events/minute for 20 minutes during nightly ERP load.
+- Payload__c contains up to 24 KB JSON.
+- External_Key__c is unique per ERP order version.
+
+Failures:
+- Trigger spent most CPU time parsing and calling Fulfillment synchronously.
+- One bad event caused the entire batch to retry repeatedly.
+- Some events were processed more than once after RetryableException.
+- Monitoring only noticed failure after EventBusSubscriber showed Error state.
+
+Business rules:
+- Fulfillment must receive each External_Key__c at least once and should tolerate duplicate idempotency keys.
+- Poison messages must not block all subsequent events forever.
+- Order processing latency target: p95 < 5 minutes during peak.

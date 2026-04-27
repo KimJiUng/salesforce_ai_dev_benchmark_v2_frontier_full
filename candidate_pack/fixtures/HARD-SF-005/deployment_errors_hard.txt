@@ -1,0 +1,28 @@
+Validation Deployment Summary
+Org: Full Copy Sandbox -> Production
+RunLocalTests
+
+Failures:
+1. UserProvisioningTest.createPortalUser_shouldAssignPermissionSet
+   System.DmlException: MIXED_DML_OPERATION, DML operation on setup object is not permitted after you have updated a non-setup object: PermissionSetAssignment
+
+2. LeadRoutingTest.convertLeadForPartner
+   System.DmlException: FIELD_CUSTOM_VALIDATION_EXCEPTION, Partner leads require Partner_Region__c
+
+3. OpportunityRenewalBatchTest.bulkRenewal
+   System.DmlException: DUPLICATE_VALUE, duplicate value found: External_Id__c duplicates value on record with id: a1B...
+
+4. QuotePdfControllerTest.rendersApprovedQuote
+   System.QueryException: List has no rows for assignment to SObject
+   Query: SELECT Id FROM ContentVersion WHERE Title = 'Approved Quote Template' LIMIT 1
+
+5. AccountTriggerTest.testRollup
+   System.AssertException: Expected 1000.00, Actual 0.00
+
+Coverage:
+- Overall Apex coverage: 74%
+- New classes: RenewalOrchestrator 61%, QuotePdfController 42%, PartnerUserService 78%
+
+Deployment warnings:
+- Picklist value 'APAC-Partner' missing in Lead.Partner_Region__c in target org.
+- Custom Metadata Billing_Config__mdt.Default has different protected visibility between source and target.

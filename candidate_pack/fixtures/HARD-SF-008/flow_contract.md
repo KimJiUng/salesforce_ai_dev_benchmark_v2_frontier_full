@@ -1,0 +1,12 @@
+Flow contract:
+- The Flow passes up to 200 Case IDs in one interview batch.
+- The invocable action must return exactly one Response per Request, preserving input order.
+- Invalid or inaccessible Case IDs should return a Response with error, not throw for the whole batch.
+- Priority override can be High, Medium, Low, or blank. Invalid values should be reported per row.
+- SLA dueAt rules:
+  - High: CreatedDate + 4 business hours
+  - Medium: CreatedDate + 12 business hours
+  - Low/default: CreatedDate + 24 business hours
+- For this benchmark, business hours can be represented by a helper abstraction or clearly documented simplified implementation.
+- Must not perform DML.
+- Must enforce sharing and object/field access as appropriate for a Flow-invoked Apex action.

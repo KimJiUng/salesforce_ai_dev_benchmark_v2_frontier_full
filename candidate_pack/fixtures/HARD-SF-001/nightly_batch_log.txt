@@ -1,0 +1,16 @@
+Org volume snapshot:
+- Account: 12,400,000 rows
+- Opportunity: 83,000,000 rows
+- Open Opportunity: 19,200,000 rows
+- Nightly batch starts 01:00 KST and frequently overlaps integrations at 02:00.
+
+Recent failures:
+01:07:14.082 FATAL_ERROR System.LimitException: Too many DML statements: 151
+01:11:41.221 ERROR Query is either too selective or too expensive. Full table scan on Account.
+01:54:32.010 ERROR UNABLE_TO_LOCK_ROW, unable to obtain exclusive access to this record
+03:42:06.770 INFO  Batch still running; downstream revenue dashboard SLA missed.
+
+Business requirement:
+- Account.Open_Pipeline__c must be within 15 minutes of Opportunity changes for strategic accounts.
+- For all other accounts, nightly reconciliation within 24 hours is acceptable.
+- Do not update Account rows when the calculated value is unchanged.
