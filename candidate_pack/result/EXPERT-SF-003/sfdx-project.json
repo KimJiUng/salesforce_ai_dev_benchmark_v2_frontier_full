@@ -1,0 +1,33 @@
+{
+  "packageDirectories": [
+    {
+      "path": "force-app-foundation",
+      "package": "CoreFoundation",
+      "versionName": "v1.0",
+      "versionNumber": "1.0.0.NEXT",
+      "default": false
+    },
+    {
+      "path": "force-app-sales",
+      "package": "SalesDomain",
+      "versionName": "v1.0",
+      "versionNumber": "1.0.0.NEXT",
+      "default": false,
+      "dependencies": [
+        { "package": "CoreFoundation", "versionNumber": "1.0.0.LATEST" }
+      ]
+    },
+    {
+      "path": "force-app-service",
+      "package": "ServiceDomain",
+      "versionName": "v1.0",
+      "versionNumber": "1.0.0.NEXT",
+      "default": true,
+      "dependencies": [
+        { "package": "CoreFoundation", "versionNumber": "1.0.0.LATEST" }
+      ]
+    }
+  ],
+  "namespace": "",
+  "sourceApiVersion": "61.0"
+}

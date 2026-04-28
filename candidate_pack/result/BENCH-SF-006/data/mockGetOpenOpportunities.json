@@ -1,0 +1,14 @@
+[
+  {
+    "Id": "006000000000001AAA",
+    "Name": "Edge SLA",
+    "StageName": "Prospecting",
+    "Amount": 60000
+  },
+  {
+    "Id": "006000000000002AAA",
+    "Name": "Burlington Textiles",
+    "StageName": "Qualification",
+    "Amount": 10000
+  }
+]
